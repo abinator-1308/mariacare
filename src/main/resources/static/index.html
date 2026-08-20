@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MariaCare</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <p class="eyebrow">Providers</p>
+      <h1>MariaCare</h1>
+      <form id="search-form" class="search" role="search">
+        <label class="visually-hidden" for="q">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search name, location, speciality" autocomplete="off">
+      </form>
+      <div class="toolbar">
+        <button type="button" class="text-btn" id="open-filters">Filters</button>
+        <p class="count" id="count"></p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="results" class="list" aria-live="polite"></section>
+    <nav class="pager" aria-label="Pagination">
+      <button type="button" class="text-btn" id="prev">Previous</button>
+      <p id="page-label"></p>
+      <button type="button" class="text-btn" id="next">Next</button>
+    </nav>
+  </main>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-backdrop" id="sheet-backdrop"></div>
+    <form id="filter-form" class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <header class="sheet-header">
+        <button type="button" class="text-btn" id="reset-filters">Reset</button>
+        <h2>Filters</h2>
+        <button type="submit" class="text-btn accent">Apply</button>
+      </header>
+      <div class="groups">
+        <section class="group">
+          <h3>Name</h3>
+          <label>First name<input name="first_name" type="text"></label>
+          <label>Last name<input name="last_name" type="text"></label>
+          <label>Full name<input name="name" type="text"></label>
+        </section>
+        <section class="group">
+          <h3>Practice</h3>
+          <label>Clinic<input name="clinic_name" type="text"></label>
+          <label>Location<input name="location" type="text"></label>
+          <label>Speciality<input name="speciality" type="text"></label>
+          <label>Postal code<input name="postal_code" type="text"></label>
+          <label>Languages<input name="languages" type="text"></label>
+        </section>
+        <section class="group">
+          <h3>Experience</h3>
+          <label>From<input name="years_experience_min" type="number" min="1" max="40"></label>
+          <label>To<input name="years_experience_max" type="number" min="1" max="40"></label>
+        </section>
+        <section class="group">
+          <h3>Rating</h3>
+          <label>From<input name="rating_min" type="number" min="3" max="5" step="0.1"></label>
+          <label>To<input name="rating_max" type="number" min="3" max="5" step="0.1"></label>
+        </section>
+        <section class="group">
+          <h3>Availability</h3>
+          <label>From<input name="availability_from" type="time"></label>
+          <label>To<input name="availability_to" type="time"></label>
+        </section>
+      </div>
+    </form>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
